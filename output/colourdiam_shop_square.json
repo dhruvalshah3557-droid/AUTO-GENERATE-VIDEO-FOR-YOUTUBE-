@@ -1,0 +1,23 @@
+{
+  "video": "/workspace/output/colourdiam_shop_square.mp4",
+  "poster": "/workspace/output/colourdiam_shop_square_poster.jpg",
+  "caption": "/workspace/output/colourdiam_shop_square.txt",
+  "beats_csv": "/workspace/output/beats.csv",
+  "audio": "/workspace/assets/music/colourdiam_score.wav",
+  "tempo": 80.74951171875,
+  "beat_count": 30,
+  "duration": 24.0,
+  "format": "square",
+  "campaign": "shop",
+  "cta": "SHOP NOW",
+  "url": "https://www.colourdiam.com/product",
+  "titles": [
+    "Shop Colour Diamond Jewelry | Rings, Earrings, Necklaces",
+    "A Sparkle That Lasts Forever | Shop www.colourdiam.com/product",
+    "Pink, Yellow and Blue Diamonds Ready to Ship"
+  ],
+  "size": [
+    1080,
+    1080
+  ]
+}

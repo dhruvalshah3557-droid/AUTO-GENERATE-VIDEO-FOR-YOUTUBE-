@@ -16,7 +16,7 @@ def main() -> None:
     if args.all:
         results = []
         for campaign in CAMPAIGNS:
-            for fmt in ["vertical", "horizontal"]:
+            for fmt in FORMATS:
                 results.append(generate_brand_video(fmt, campaign))
         print(json.dumps(results, indent=2))
         return
