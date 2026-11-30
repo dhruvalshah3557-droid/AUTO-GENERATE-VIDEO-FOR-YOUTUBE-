@@ -1,10 +1,12 @@
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, send_from_directory
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from generator.brand import FORMATS, OUTPUT
 from generator.campaigns import CAMPAIGNS
+from generator.growth import growth_report
 from generator.pipeline import generate_brand_video, list_ready_ads
+from generator.trends import trend_plan
 
 app = Flask(__name__, template_folder="web", static_folder="web/static")
 
@@ -22,6 +24,25 @@ def home():
 @app.get("/api/status")
 def status():
     return jsonify({"ads": list_ready_ads(), "campaigns": list(CAMPAIGNS), "formats": FORMATS})
+
+
+@app.get("/api/trends")
+def trends():
+    try:
+        limit = max(1, min(int(request.args.get("limit", 5)), 8))
+    except ValueError:
+        limit = 5
+    fmt = request.args.get("format", "vertical")
+    if fmt not in FORMATS:
+        return jsonify({"error": f"Unknown format: {fmt}"}), 400
+    region = request.args.get("region", "US")[:2].upper() or "US"
+    ideas = trend_plan(limit=limit, region=region, fmt=fmt)
+    return jsonify({"region": region, "format": fmt, "ideas": ideas, "growth": growth_report()})
+
+
+@app.get("/api/growth")
+def growth():
+    return jsonify(growth_report())
 
 
 @app.post("/api/generate/<campaign>/<fmt>")

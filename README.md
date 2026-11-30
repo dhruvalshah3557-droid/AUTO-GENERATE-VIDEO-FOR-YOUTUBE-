@@ -30,11 +30,54 @@ python3 generate.py --all
 
 Output: `output/colourdiam_<campaign>_<format>.mp4` plus caption and YouTube copy.
 
+## Trend radar and auto upload
+
+Find jewellery demand, rank it, render one ad, and prepare or publish it:
+
+```bash
+# Rank live trends without rendering
+python3 scripts/auto_trending.py --plan-only --region US
+
+# Render the best trend and write a safe dry-run upload plan
+python3 scripts/auto_trending.py --format vertical
+
+# Publish with the official YouTube Data API
+python3 scripts/auto_trending.py --upload --privacy public
+```
+
+Optional environment variables, owned by the Colour Diam channel:
+
+```bash
+YOUTUBE_API_KEY=...
+YOUTUBE_CLIENT_ID=...
+YOUTUBE_CLIENT_SECRET=...
+YOUTUBE_REFRESH_TOKEN=...
+```
+
+- `YOUTUBE_API_KEY` enables niche YouTube search and the most-popular chart.
+- Without it, the radar uses Google Trends RSS, then evergreen colour diamond angles.
+- Uploads use OAuth authorized by the channel owner, one video per run.
+- A SHA-256 ledger in `output/uploads/ledger.json` prevents duplicate uploads.
+- `--dry-run` is the default behavior until `--upload` is passed.
+
+## Growth
+
+`generator/growth.py` builds a seven-day organic calendar, best posting times,
+SEO checks, community rules, and compliance rules. The studio shows it under
+Trend radar. Growth is organic only: no bought followers, no engagement pods,
+no automated likes/follows/comments.
+
+```bash
+python3 -m generator.growth
+```
+
 ## Tests
 
 ```bash
 PYTHONPATH=. python3 tests/test_pillow_compat.py
 PYTHONPATH=. python3 tests/test_campaigns.py
+PYTHONPATH=. python3 tests/test_trends.py
+PYTHONPATH=. python3 tests/test_growth_upload.py
 ```
 
 ## Studio

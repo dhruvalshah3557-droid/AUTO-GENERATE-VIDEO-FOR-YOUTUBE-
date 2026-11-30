@@ -11,6 +11,11 @@
   "campaign": "register",
   "cta": "REGISTER NOW",
   "url": "https://www.colourdiam.com/register",
+  "titles": [
+    "Register at Colour Diam | Fancy Colour Diamonds Since 1984",
+    "Members See the Colour First | www.colourdiam.com/register",
+    "GIA Certified Colour Diamonds | Create Your Account Today"
+  ],
   "size": [
     720,
     1280

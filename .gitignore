@@ -9,6 +9,8 @@ venv/
 .DS_Store
 output/work_*/
 output/**/frames/
+output/uploads/
+output/trends/
 *.tmp
 .idea/
 .vscode/
